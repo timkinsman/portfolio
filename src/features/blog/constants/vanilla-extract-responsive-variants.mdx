@@ -40,10 +40,10 @@ export const homemadeRecipe = createHomemadeRecipe({
 
 ```ts
 // button-recipe.css.ts
-import { HomemadeRecipeVariants } from "homemade-recipes";
+import type { HomemadeRecipeVariants } from "homemade-recipes";
 import { homemadeRecipe } from "./homemade-recipe.css";
 
-export const buttonRecipe = homemadeRecipe({
+export const button = homemadeRecipe({
   base: {
     borderRadius: 6,
   },
@@ -65,9 +65,7 @@ export const buttonRecipe = homemadeRecipe({
   responsiveVariants: ["sm"],
 });
 
-export type ButtonVariants = NonNullable<
-  HomemadeRecipeVariants<typeof buttonRecipe>
->;
+export type ButtonVariants = NonNullable<HomemadeRecipeVariants<typeof button>>;
 ```
 
 > `responsiveVariants: ["sm"]` will generate an additional set of classes at build time.
@@ -92,7 +90,7 @@ export type ButtonVariants = NonNullable<
 + }
 ```
 
-`appendCss` will generate (at runtime). Unfortunately this introduces runtime processing but currently I have not found a better solution.
+`appendCss` will generate at runtime (unfortunately this does introduce runtime processing but currently I have not found a better solution).
 
 ```html
 <style
@@ -115,15 +113,13 @@ With this homemade recipe, you can now use it for your button component.
 
 ```tsx
 // button.tsx
-import { ButtonVariants, buttonRecipe } from "./button-recipe.css";
+import { button, type ButtonVariants } from "./button-recipe.css";
 
 type ButtonProps = ButtonVariants;
 
 export const Button = ({ fullWidth, variant }: ButtonProps) => {
   return (
-    <button className={buttonRecipe({ fullWidth, variant })}>
-      Hello world
-    </button>
+    <button className={button({ fullWidth, variant })}>Hello world</button>
   );
 };
 ```
@@ -132,7 +128,6 @@ export const Button = ({ fullWidth, variant }: ButtonProps) => {
 
 ```tsx
 // App.tsx
-import "./App.css";
 import { Button } from "./button";
 
 function App() {
