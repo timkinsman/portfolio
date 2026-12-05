@@ -5,21 +5,21 @@ export const projects: Project[] = [
     title: "Homemade Recipes",
     tags: ["React", "TypeScript", "vanilla-extract"],
     description:
-      "An extension of @vanilla-extract/recipes that adds responsive variant utilities.",
+      "An extension of @vanilla-extract/recipes that adds responsive variant utilities",
     sourceCodeLink: "https://github.com/timkinsman/homemade-recipes",
   },
   {
     title: "@nayhoo/ui",
     tags: ["Radix Primitives", "React", "TypeScript", "vanilla-extract"],
     description:
-      "My component library built with Radix UI, vanilla-extract for styling, and TypeScript. It also includes custom React hooks and util functions.",
-    sourceCodeLink: "https://github.com/nayhoo/ui",
+      "My component library built with Radix UI, vanilla-extract for styling, and TypeScript",
+    sourceCodeLink: "https://ui.nayhoo.com",
   },
   {
     title: "Portfolio",
-    tags: ["nayhoo/ui", "Next.js", "React Query", "TypeScript"],
+    tags: ["nayhoo/ui", "Next.js", "TypeScript"],
     description:
-      "My portfolio site built with Next.js, @nayhoo/ui for UI components, and TypeScript for better DX.",
+      "My portfolio site built with Next.js, @nayhoo/ui and TypeScript :)",
     sourceCodeLink: "https://github.com/timkinsman/portfolio",
   },
 ];

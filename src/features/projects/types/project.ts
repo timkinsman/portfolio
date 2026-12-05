@@ -3,4 +3,5 @@ export type Project = {
   tags: string[];
   description: string;
   sourceCodeLink: string;
+  appLink?: string;
 };

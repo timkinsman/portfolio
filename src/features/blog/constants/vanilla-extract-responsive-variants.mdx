@@ -1,12 +1,12 @@
 ---
-title: 'Vanilla Extract with responsive variants'
-publishedAt: '2025-05-17'
-summary: 'Extending @vanilla-extract/recipes with tailwind-variant inspired `responsiveVariants`.'
-updatedAt: '2025-05-19'
-tags: 'Open source,Vanilla Extract'
+title: "Vanilla Extract with responsive variants"
+publishedAt: "2025-05-17"
+summary: "Extending @vanilla-extract/recipes with tailwind-variant inspired `responsiveVariants`"
+updatedAt: "2026-12-05"
+tags: "Open source,Vanilla Extract"
 ---
 
-Vanilla Extract offers a powerful styling solution, essentially it's “CSS Modules in TypeScript” with scoped CSS variables and a lot more functionality. However, it does not have built in support for responsive variants, a feature available in [Stitches](https://stitches.dev/docs/responsive-styles#responsive-variants). After migrating my [UI library](https://github.com/nayhoo/ui/tree/main/packages/ui) from Stitches to Vanilla Extract, I wanted to retain this functionality. That became the main motivation behind creating Homemade Recipes.
+Vanilla Extract offers a great build time styling solution, it's the styling solution I have chosen for my component library. However, it does not have the built in support for responsive variants, a feature I liked in [Stitches](https://stitches.dev/docs/responsive-styles#responsive-variants). After migrating my [UI library](https://github.com/nayhoo/ui/tree/main/packages/ui) from Stitches to Vanilla Extract, I wanted to retain this functionality. That became the main motivation behind creating Homemade Recipes.
 
 # Homemade Recipes
 
@@ -92,7 +92,7 @@ export type ButtonVariants = NonNullable<
 + }
 ```
 
-[appendCss](https://github.com/timkinsman/homemade-recipes/tree/main/apps/vite/src/sheet.ts#L69) will generate (at runtime).
+`appendCss` will generate (at runtime). Unfortunately this introduces runtime processing but currently I have not found a better solution.
 
 ```html
 <style
@@ -109,7 +109,7 @@ export type ButtonVariants = NonNullable<
 </style>
 ```
 
-> By passing in an existing class (i.e. [bright](https://github.com/timkinsman/homemade-recipes/tree/main/apps/vite/src/index.css#45)), `bright_sm` can now be created.
+> By passing in an existing class (i.e. `bright`), `bright_sm` can now be created.
 
 With this homemade recipe, you can now use it for your button component.
 
@@ -152,7 +152,7 @@ export default App;
 The following CSS classes will be applied to your `Button` component.
 
 ```
-button-recipe__1d33wle0 button-recipe_fullWidth_true__1d33wle1 button-recipe_fullWidth_sm_false__1d33wle5 bright_sm
+button-recipe__4lwr860 button-recipe_fullWidth_true__4lwr861 button-recipe_fullWidth_sm_false__4lwr864 bright_sm
 ```
 
 The classes
@@ -184,18 +184,17 @@ The classes
 
 ## Final thoughts
 
-Feel free to fork, use, or contribute by raising discussions or issues. Since I use this package in my personal projects, I'm committed to continually improving it. 😃
+Feel free to fork, use, or contribute by raising PRs, discussions or issues. Since I use this package in my personal component library, I'll be improving it from time to time :).
 
 [Source code](https://github.com/timkinsman/homemade-recipes/)
 
 ## More examples
 
 - [Stand-alone UI package.](https://github.com/timkinsman/homemade-recipes/tree/main/packages/ui)
-- [Next.js 15 (app router) consuming UI package.](https://github.com/timkinsman/homemade-recipes/tree/main/apps/next/)
+- [Next.js 15 (app router) consuming the UI package.](https://github.com/timkinsman/homemade-recipes/tree/main/apps/next/)
 
 ## Thanks
 
-- [Vanilla Extract](https://vanilla-extract.style/) - For creating an awesome library
+- [Vanilla Extract](https://vanilla-extract.style/) - For creating a great styling library
 - [Tailwind Variants](https://www.tailwind-variants.org) - For the inspiration behind `responsiveVariants` functionality ([discontinued](https://www.tailwind-variants.org/docs/tailwind-v4#breaking-changes))
 - [Rainbow Sprinkles](https://github.com/wayfair/rainbow-sprinkles) & [Dessert Box](https://github.com/TheMightyPenguin/dessert-box) - For inspiration on extending Vanilla Extract
-
