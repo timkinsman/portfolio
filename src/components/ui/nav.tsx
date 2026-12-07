@@ -1,15 +1,16 @@
 "use client";
 
 import { ThemeToggle } from "@/features/theme/components/theme-toggle";
+import { useScrollPosition } from "@nayhoo/hooks";
 import { Box } from "@nayhoo/ui/box";
-import { Button } from "@nayhoo/ui/button";
+import { Container } from "@nayhoo/ui/container";
 import { IconButton } from "@nayhoo/ui/icon-button";
 import { Link } from "@nayhoo/ui/link";
-import { Nav } from "@nayhoo/ui/nav";
-import { link, theme } from "@nayhoo/ui/theme";
-import NextLink from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { NavigationMenu } from "@nayhoo/ui/navigation-menu";
+import { theme } from "@nayhoo/ui/theme";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { nav } from "./nav.css";
 
 const navigation = [
   { label: "About", path: "/" },
@@ -22,8 +23,6 @@ export const Navigation = () => {
   const pathname = usePathname();
 
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-
-  const router = useRouter();
 
   return (
     <Nav fixed>
@@ -58,22 +57,23 @@ export const Navigation = () => {
             xs: "block",
           }}
         >
-          <Box display="flex" gap="4">
-            {navigation.map((item) => {
-              const isSelected = item.path === pathname;
+          <NavigationMenu>
+            <NavigationMenu.List>
+              {navigation.map((item) => {
+                const isSelected = item.path === pathname;
 
-              return (
-                <NextLink
-                  key={item.label}
-                  href={item.path}
-                  className={link({ size: "2" })}
-                  style={{ textDecoration: isSelected ? "underline" : "" }}
-                >
-                  {item.label}
-                </NextLink>
-              );
-            })}
-          </Box>
+                return (
+                  <NavigationMenu.Link
+                    key={item.label}
+                    href={item.path}
+                    active={isSelected}
+                  >
+                    {item.label}
+                  </NavigationMenu.Link>
+                );
+              })}
+            </NavigationMenu.List>
+          </NavigationMenu>
         </Box>
 
         <Box display="flex" gap="2">
@@ -143,32 +143,59 @@ export const Navigation = () => {
             justify="center"
             style={{ height: "100%", padding: theme.space[2] }}
           >
-            <Box>
-              {navigation.map((item) => {
-                const isSelected = pathname === item.path;
+            <NavigationMenu orientation="vertical">
+              <NavigationMenu.List>
+                {navigation.map((item) => {
+                  const isSelected = pathname === item.path;
 
-                return (
-                  <Button
-                    fullWidth
-                    key={item.label}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      router.push(item.path);
-                    }}
-                    style={{
-                      justifyContent: "flex-start",
-                    }}
-                    sentiment="brand"
-                    variant={isSelected ? "solid" : "ghost"}
-                  >
-                    {item.label}
-                  </Button>
-                );
-              })}
-            </Box>
+                  return (
+                    <NavigationMenu.Link
+                      key={item.label}
+                      href={item.path}
+
+                      active={isSelected}
+                    >
+                      {item.label}
+                    </NavigationMenu.Link>
+                  );
+                })}
+              </NavigationMenu.List>
+            </NavigationMenu>
           </Box>
         </Box>
       )}
     </Nav>
+  );
+};
+
+export type NavProps = {
+  children?: React.ReactNode;
+  fixed?: boolean;
+};
+
+export const Nav = ({ children }: NavProps) => {
+  const scrollPosition = useScrollPosition();
+
+  const isScrolled = scrollPosition > 24;
+
+  return (
+    <nav
+      className={nav({
+        compact: {
+          initial: true,
+          xs: isScrolled,
+        },
+      })}
+    >
+      <Container
+        size="3"
+        style={{
+          padding: theme.space[2],
+          width: "100%",
+        }}
+      >
+        {children}
+      </Container>
+    </nav>
   );
 };

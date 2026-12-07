@@ -1,16 +1,7 @@
-p {
-  line-height: 1.5 !important;
-}
-
 .h-screen {
   /* fallback for Opera, IE and etc. */
   min-height: 100vh;
   min-height: 100dvh;
-}
-
-::selection {
-  background-color: #47a3f3;
-  color: #fefefe;
 }
 
 :root {
