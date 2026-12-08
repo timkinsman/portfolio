@@ -143,7 +143,7 @@ export const Navigation = () => {
             justify="center"
             style={{ height: "100%", padding: theme.space[2] }}
           >
-            <NavigationMenu orientation="vertical">
+            <NavigationMenu orientation="vertical" size="3">
               <NavigationMenu.List>
                 {navigation.map((item) => {
                   const isSelected = pathname === item.path;
@@ -152,7 +152,6 @@ export const Navigation = () => {
                     <NavigationMenu.Link
                       key={item.label}
                       href={item.path}
-
                       active={isSelected}
                     >
                       {item.label}
