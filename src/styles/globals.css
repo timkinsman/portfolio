@@ -150,3 +150,21 @@ table {
 a {
   text-decoration: unset;
 }
+
+.dark-icon {
+  display: none;
+}
+
+.light-icon {
+  display: block;
+}
+
+.dark {
+  .dark-icon {
+    display: block;
+  }
+
+  .light-icon {
+    display: none;
+  }
+}
