@@ -1,6 +1,5 @@
 "use client";
 
-import { ThemeToggle } from "@/features/theme/components/theme-toggle";
 import { useScrollPosition } from "@nayhoo/hooks";
 import { Box } from "@nayhoo/ui/box";
 import { Container } from "@nayhoo/ui/container";
@@ -8,8 +7,9 @@ import { IconButton } from "@nayhoo/ui/icon-button";
 import { Link } from "@nayhoo/ui/link";
 import { NavigationMenu } from "@nayhoo/ui/navigation-menu";
 import { theme } from "@nayhoo/ui/theme";
+import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { nav } from "./nav.css";
 
 const navigation = [
@@ -18,6 +18,11 @@ const navigation = [
   { label: "Blog", path: "/blog" },
   { label: "Art", path: "/art" },
 ];
+
+const ThemeToggle = dynamic(
+  () => import("@/features/theme/components/theme-toggle"),
+  { ssr: false },
+);
 
 export const Navigation = () => {
   const pathname = usePathname();
@@ -77,7 +82,9 @@ export const Navigation = () => {
         </Box>
 
         <Box display="flex" gap="2">
-          <ThemeToggle />
+          <Suspense>
+            <ThemeToggle />
+          </Suspense>
 
           <Link
             href="https://github.com/timkinsman"

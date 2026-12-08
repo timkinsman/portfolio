@@ -3,7 +3,7 @@
 import { IconButton } from "@nayhoo/ui/icon-button";
 import { useTheme } from "@nayhoo/ui/providers/theme-provider";
 
-export const ThemeToggle = () => {
+const ThemeToggle = () => {
   const theme = useTheme();
 
   const isDark = theme.resolvedTheme === "dark";
@@ -52,3 +52,5 @@ export const ThemeToggle = () => {
     </IconButton>
   );
 };
+
+export default ThemeToggle;
