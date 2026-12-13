@@ -39,7 +39,7 @@ export const homemadeRecipe = createHomemadeRecipe({
 `homemadeRecipe` extends [recipe](https://vanilla-extract.style/documentation/packages/recipes/#recipe) that accepts an optional `responsiveVariants`.
 
 ```ts
-// button-recipe.css.ts
+// button.css.ts
 import type { HomemadeRecipeVariants } from "homemade-recipes";
 import { homemadeRecipe } from "./homemade-recipe.css";
 
@@ -74,10 +74,10 @@ export type ButtonVariants = NonNullable<HomemadeRecipeVariants<typeof button>>;
 .button__arrit30 {
   border-radius: 6px;
 }
-.button-button_fullWidth_true__arrit31 {
+.button_fullWidth_true__arrit31 {
   width: 100%;
 }
-.button-button_fullWidth_false__arrit32 {
+.button_fullWidth_false__arrit32 {
   width: unset;
 }
 + @media screen and (min-width: 768px) {
@@ -113,7 +113,7 @@ With this homemade recipe, you can now use it for your button component.
 
 ```tsx
 // button.tsx
-import { button, type ButtonVariants } from "./button-recipe.css";
+import { button, type ButtonVariants } from "./button.css";
 
 type ButtonProps = ButtonVariants;
 
@@ -147,7 +147,7 @@ export default App;
 The following CSS classes will be applied to your `Button` component.
 
 ```
-button__arrit30 button-button_fullWidth_true__arrit31 button_fullWidth_sm_false__arrit34 bright_sm
+button__arrit30 button_fullWidth_true__arrit31 button_fullWidth_sm_false__arrit34 bright_sm
 ```
 
 The classes
@@ -157,7 +157,7 @@ The classes
   border-radius: 6px;
 }
 
-.button-button_fullWidth_true__arrit31 {
+.button_fullWidth_true__arrit31 {
   width: 100%;
 }
 
