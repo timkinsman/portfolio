@@ -59,5 +59,6 @@
     "*.{css,json,md,yml,yaml,graphql}": [
       "prettier --write"
     ]
-  }
+  },
+  "packageManager": "pnpm@11.6.0"
 }
