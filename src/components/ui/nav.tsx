@@ -15,7 +15,7 @@ import { nav } from "./nav.css";
 const navigation = [
   { label: "About", path: "/" },
   { label: "Projects", path: "/projects" },
-  { label: "Blog", path: "/blog" },
+  // { label: "Blog", path: "/blog" },
   { label: "Art", path: "/art" },
 ];
 
