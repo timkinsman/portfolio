@@ -4,7 +4,6 @@ import { Card } from "@nayhoo/ui/card";
 import { Heading } from "@nayhoo/ui/heading";
 import { Text } from "@nayhoo/ui/text";
 import { theme } from "@nayhoo/ui/theme";
-import Link from "next/link";
 import { BlogPost } from "../utils";
 
 export type BlogCardProps = {
@@ -13,8 +12,8 @@ export type BlogCardProps = {
 
 export const BlogCard = ({ blogPost }: BlogCardProps) => {
   return (
-    <Link href={`/blog/${blogPost.slug}`} passHref>
-      <Card>
+    <Card asChild>
+      <a href={`/blog/${blogPost.slug}`}>
         <Heading as="h4">{blogPost.metadata.title}</Heading>
         <Box
           display="flex"
@@ -36,7 +35,7 @@ export const BlogCard = ({ blogPost }: BlogCardProps) => {
             {blogPost.metadata.publishedAt} • {blogPost.readingTime}
           </Text>
         </Box>
-      </Card>
-    </Link>
+      </a>
+    </Card>
   );
 };

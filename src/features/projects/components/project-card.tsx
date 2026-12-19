@@ -5,7 +5,6 @@ import { Card } from "@nayhoo/ui/card";
 import { Heading } from "@nayhoo/ui/heading";
 import { Text } from "@nayhoo/ui/text";
 import { theme } from "@nayhoo/ui/theme";
-import Link from "next/link";
 
 export type ProjectCardProps = {
   project: Project;
@@ -13,8 +12,8 @@ export type ProjectCardProps = {
 
 export const ProjectCard = ({ project }: ProjectCardProps) => {
   return (
-    <Link passHref href={project.sourceCodeLink}>
-      <Card>
+    <Card asChild>
+      <a href={project.sourceCodeLink}>
         <Heading as="h4">{project.title}</Heading>
 
         <Box
@@ -31,7 +30,7 @@ export const ProjectCard = ({ project }: ProjectCardProps) => {
         </Box>
 
         <Text style={{ marginTop: theme.space[4] }}>{project.description}</Text>
-      </Card>
-    </Link>
+      </a>
+    </Card>
   );
 };
